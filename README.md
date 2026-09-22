@@ -1,4 +1,4 @@
-﻿# EpiCENSUS: Analysis Usage Workflow Repository
+# EpiCENSUS: Analysis Usage Workflow Repository
 
 This repository contains the complete usage workflow layer for **EpiCENSUS**, a protein-language-model-driven framework for peptide immunoprevalence estimation and epitope-prioritized serosurveillance.
 
@@ -20,7 +20,7 @@ HANDOFF.md             Operational handoff and known constraints
 outputs/               Reserved for regenerated outputs
 ```
 
-The manuscript source is deliberately excluded from this public repository. The code and metadata are sufficient to identify the exact inputs, checkpoints, split logic, model configurations, and output products required for reconstruction.
+The manuscript source is deliberately excluded from this public repository. The code and metadata document the exact inputs, checkpoints, split logic, model configurations, and output products used in the usage workflow.
 
 ## Usage-workflow validation status
 
@@ -106,7 +106,7 @@ For each tower:
 
 The code must preserve tower order and feature names. A changed order is a new experiment and must not be reported as the frozen result.
 
-### 5. use the split protocol
+### 5. Apply the split protocol
 
 Use grouped five-fold cross-validation for internal evaluation. Grouping must prevent related peptides or segment-derived variants from crossing train and validation partitions.
 
@@ -144,7 +144,7 @@ The evaluated objective combines the binary endpoint, continuous prevalence targ
 
 Run the scripts in `code/` according to `REBUILD_SPEC.md`. Preserve the random seeds, fold assignments, target transformation, missing-value policy, and metric implementation.
 
-### 7. use baselines
+### 7. Apply the baseline workflow
 
 The baseline comparison must use the same training/evaluation partition and target definition as EpiCENSUS. The repository contains the baseline source and configuration needed for:
 
@@ -162,7 +162,7 @@ The baseline comparison must use the same training/evaluation partition and targ
 
 Do not compare a model trained on a different label definition or split and call it a matched baseline.
 
-### 8. use interpretation and landscape checks
+### 8. Apply interpretation and landscape checks
 
 The interpretation pipeline uses attribution analysis on held-out predictions. Recompute attributions only after the model and preprocessing are frozen. The within-segment DMS check must keep variants from the same segment together during the appropriate split and must distinguish the oracle-like within-segment result from the grouped-trained global model.
 
