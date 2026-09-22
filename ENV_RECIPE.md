@@ -1,4 +1,4 @@
-# EpiCENSUS / EpiPrev —— 运行环境「重建配方」
+﻿# EpiCENSUS / EpiPrev —— 运行环境「重建配方」
 
 > **用途**：删除旧环境 `plm_master` 之前先固化重建配方。**有了本文档，环境随时可以从零重建，删了不怕。**
 > **生成时间**：2026-09-15 21:45（从 `plm_master` 实测导出，非手抄）
@@ -174,4 +174,5 @@ $PY = "<新环境>\Scripts\python.exe"
 - ⛔ `C:\Users\TS\WorkBuddy\` 下其他项目目录
 - ⛔ `C:\.conda\envs\12880`（历史记录：非 env，属教授其他 AI 工具产物；当前 `.conda\envs` 已不见该目录）
 - ⚠️ 判断链接**只能用** `os.path.isjunction` / `os.path.islink`；本机 Python 版本 ntpath 无 `isjunction`，改用 `os.readlink` 试探（非重分析点会抛 WinError 4390 = 安全）
+
 

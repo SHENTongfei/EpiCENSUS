@@ -1,6 +1,6 @@
-# EpiCENSUS: Reproducible Analysis Repository
+﻿# EpiCENSUS: Analysis Usage Workflow Repository
 
-This repository contains the complete reproducibility layer for **EpiCENSUS**, a protein-language-model-driven framework for peptide immunoprevalence estimation and epitope-prioritized serosurveillance.
+This repository contains the complete usage workflow layer for **EpiCENSUS**, a protein-language-model-driven framework for peptide immunoprevalence estimation and epitope-prioritized serosurveillance.
 
 The repository intentionally contains the analysis code, configuration, environment specifications, baseline implementations, result summaries, provenance records, and data/model acquisition instructions. It does **not** contain the manuscript source or PDF. It also does not redistribute large embedding matrices, cohort-sensitive raw files, or third-party model weights whose redistribution terms are controlled by their original providers.
 
@@ -22,7 +22,7 @@ outputs/               Reserved for regenerated outputs
 
 The manuscript source is deliberately excluded from this public repository. The code and metadata are sufficient to identify the exact inputs, checkpoints, split logic, model configurations, and output products required for reconstruction.
 
-## Reproducibility status
+## Usage-workflow validation status
 
 The final validated manuscript analysis reported:
 
@@ -36,7 +36,7 @@ The final validated manuscript analysis reported:
 
 These values are audit targets, not a substitute for rerunning the pipeline. Any regenerated result must be checked against the frozen split, seed, preprocessing, and calibration protocol described below.
 
-## Reproduction SOP
+## Usage Workflow SOP
 
 ### 1. Clone the repository
 
@@ -106,7 +106,7 @@ For each tower:
 
 The code must preserve tower order and feature names. A changed order is a new experiment and must not be reported as the frozen result.
 
-### 5. Reproduce the split protocol
+### 5. use the split protocol
 
 Use grouped five-fold cross-validation for internal evaluation. Grouping must prevent related peptides or segment-derived variants from crossing train and validation partitions.
 
@@ -144,7 +144,7 @@ The evaluated objective combines the binary endpoint, continuous prevalence targ
 
 Run the scripts in `code/` according to `REBUILD_SPEC.md`. Preserve the random seeds, fold assignments, target transformation, missing-value policy, and metric implementation.
 
-### 7. Reproduce baselines
+### 7. use baselines
 
 The baseline comparison must use the same training/evaluation partition and target definition as EpiCENSUS. The repository contains the baseline source and configuration needed for:
 
@@ -162,7 +162,7 @@ The baseline comparison must use the same training/evaluation partition and targ
 
 Do not compare a model trained on a different label definition or split and call it a matched baseline.
 
-### 8. Reproduce interpretation and landscape checks
+### 8. use interpretation and landscape checks
 
 The interpretation pipeline uses attribution analysis on held-out predictions. Recompute attributions only after the model and preprocessing are frozen. The within-segment DMS check must keep variants from the same segment together during the appropriate split and must distinguish the oracle-like within-segment result from the grouped-trained global model.
 
@@ -206,7 +206,7 @@ The repository includes provenance and hashes for excluded files, not unauthoriz
 - BepiPred, MHCFlurry, EpiDope, and Dolphyn components retain their original licenses;
 - third-party archives in the local research workspace are not automatically redistributable.
 
-## Reproducibility guardrails
+## Usage-workflow guardrails
 
 - Never use the held-out target labels during feature selection or normalization.
 - Never replace grouped splits with random row-wise splits.
@@ -218,3 +218,4 @@ The repository includes provenance and hashes for excluded files, not unauthoriz
 ## Citation and contact
 
 Please cite the EpiCENSUS manuscript when using this repository. For questions about access-controlled data or checkpoint licensing, contact the corresponding authors rather than redistributing restricted files.
+

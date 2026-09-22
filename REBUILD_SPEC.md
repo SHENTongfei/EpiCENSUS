@@ -1,4 +1,4 @@
-# EpiCENSUS 复现重建规格（REBUILD_SPEC v1）
+﻿# EpiCENSUS 复现重建规格（REBUILD_SPEC v1）
 > 生成：2026-09-10 01:4x，team-lead 依 takeover+do-sci-research 协议从记忆台账提取。
 > 旧工作区 D:/EpiPrev 已随坏 D 盘报废，全部迁 **C:/EpiPrev**。本文件是唯一真相源。
 > 解释器（唯一）：`C:/Users/TS/.conda/envs/EpiPrev/python.exe`
@@ -79,3 +79,4 @@
 5. 嵌入齐 → trigger 自动接力 B0-B3 → 融合梯子 → Y2 → 外部验证（ext P1 VRC7k → P2 PV2T → P3 PhageScan）。
 6. 全锚点对拍 → milestone 战报。
 空间纪律：只下清单内文件；模型白名单 9/9 禁止新增；中间产物单副本，npz/chunk 完整后不留 tmp。
+
