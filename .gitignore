@@ -1,0 +1,43 @@
+# Secrets and local configuration
+.env
+*.pem
+*.key
+*token*
+*secret*
+*password*
+
+# Python and local runtime
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# LaTeX/manuscript delivery files intentionally excluded
+*.tex
+*.pdf
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+
+# Large binary data, embeddings, checkpoints, and archives
+*.npy
+*.npz
+*.pt
+*.pth
+*.h5
+*.hdf5
+*.safetensors
+*.bin
+*.ckpt
+*.zip
+*.tar
+*.tar.gz
+*.tar.bz2
+*.7z
+
+# Local generated output
+outputs/
+logs/

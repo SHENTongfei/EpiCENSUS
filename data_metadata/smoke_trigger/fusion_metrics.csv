@@ -1,0 +1,4 @@
+ts,mode,plms,task,seed,n_train,n_val,auroc,mcc_at_0.5,spearman,rmae,ef10,c_index,fix_note
+2026-09-10 03:12:27,single:esm2_3B,esm2_3B+esmc_600m+esm3_sm,clf,0,240,60,1.0,0.27477403519260085,,,,,
+2026-09-10 03:12:45,single:esm2_3B,esm2_3B+esmc_600m+esm3_sm,clf,1,240,60,1.0,0.291111254869791,,,,,
+2026-09-10 03:13:08,logit_stack,esm2_3B+esmc_600m+esm3_sm,clf,0,240,60,1.0,1.0,,,,,

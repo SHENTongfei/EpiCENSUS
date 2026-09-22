@@ -1,0 +1,9 @@
+{
+  "first_pass_runs": 6,
+  "second_pass_runs": 0,
+  "idempotent": true,
+  "b_rows": 3,
+  "fusion_rows": 3,
+  "y2_rows": 16,
+  "y2_has_mcc": true
+}

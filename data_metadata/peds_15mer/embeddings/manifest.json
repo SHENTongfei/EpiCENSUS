@@ -1,0 +1,32 @@
+{
+  "towers": {
+    "esm2_3B": {
+      "n_chunks": 33,
+      "rows": 3433,
+      "dim2": 5120
+    },
+    "esmc_600m": {
+      "n_chunks": 33,
+      "rows": 3433,
+      "dim2": 2304
+    },
+    "esm3_sm": {
+      "n_chunks": 33,
+      "rows": 3433,
+      "dim2": 3072
+    }
+  },
+  "n_unique": 3433,
+  "mean_dim": 5248,
+  "meanmax_dim": 10496,
+  "tower_order": [
+    "esm2_3B",
+    "esmc_600m",
+    "esm3_sm"
+  ],
+  "dtype": "float32",
+  "dtype_note": "compute fp16 (VRAM guard) / storage fp32 dual-track; no bitwise alignment with legacy fp16 artifacts required (lead ruling 2026-09-10)",
+  "concat_mean_sha256": "082b9fa1378301282f57195c5b93b885e2a700d73d71577924c0972f268db01d",
+  "concat_meanmax_sha256": "ddde8842f53962c8b2a8036026dd1bebce3de729074426d1f253e4389a7891a1",
+  "assembled_at": "2026-09-17 18:35:55"
+}

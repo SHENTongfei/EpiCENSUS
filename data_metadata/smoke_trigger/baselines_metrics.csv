@@ -1,0 +1,4 @@
+tag,model,task,seed,n_train,n_val,auroc,mcc_at_0.5,spearman,mae,oob,whole_auroc,ts
+B2_mlp_esm2_3B_seed0,mlp,clf,0,240,60,1.0,0.27477403519260085,,,,,2026-09-10 03:11:48
+B3_mlp_esmc_600m_seed0,mlp,clf,0,240,60,1.0,0.2603778219616477,,,,,2026-09-10 03:12:01
+B3_mlp_esm3_sm_seed0,mlp,clf,0,240,60,1.0,0.4871223004474547,,,,,2026-09-10 03:12:14
