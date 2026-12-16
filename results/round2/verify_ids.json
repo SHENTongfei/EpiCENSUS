@@ -1,0 +1,72 @@
+{
+  "myimm_towers": {
+    "prot_t5_xl": [
+      15000,
+      1024
+    ],
+    "esm2_650M": [
+      15000,
+      1280
+    ],
+    "esm2_150M": [
+      15000,
+      640
+    ],
+    "esm2_35M": [
+      15000,
+      480
+    ],
+    "ankh_base": [
+      15000,
+      768
+    ],
+    "esm2_3B": [
+      15000,
+      2560
+    ]
+  },
+  "vrc2": {
+    "n_ids": 5781,
+    "ids_head": [
+      "vrc2_1",
+      "vrc2_2",
+      "vrc2_3",
+      "vrc2_4",
+      "vrc2_5"
+    ],
+    "ids_tail": [
+      "vrc2_7221",
+      "vrc2_7222",
+      "vrc2_7225"
+    ],
+    "parsed_index_min": 1,
+    "parsed_index_max": 7225,
+    "ids_equal_ti": true,
+    "ids_set_equal_ti": true,
+    "B_by_ids_eq_ybin": true,
+    "B_ti_eq_ybin": true,
+    "Y_ti_eq_ytrue": true
+  },
+  "myimm": {
+    "n_ids": 12000,
+    "ids_head": [
+      "myimm_0",
+      "myimm_2",
+      "myimm_4",
+      "myimm_5",
+      "myimm_6"
+    ],
+    "ids_tail": [
+      "myimm_14996",
+      "myimm_14997",
+      "myimm_14998"
+    ],
+    "parsed_index_min": 0,
+    "parsed_index_max": 14998,
+    "ids_equal_ti": true,
+    "ids_set_equal_ti": true,
+    "B_by_ids_eq_ybin": true,
+    "B_ti_eq_ybin": true,
+    "Y_ti_eq_ytrue": true
+  }
+}
