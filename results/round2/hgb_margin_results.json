@@ -1,0 +1,107 @@
+{
+  "protocol": "Exact re-run of C:/EpiPrev/code/run_baselines_vrc2_myimm.py HGB-emb: 6 mean-pooled towers z-scored + 27 stable bio features; ONE shared RandomState(42) draws VRC2 then MyImm 20% calibration / 80% held-out; HistGradientBoostingClassifier(max_iter=200, random_state=42).",
+  "towers": [
+    "prot_t5_xl",
+    "esm2_650M",
+    "esm2_150M",
+    "esm2_35M",
+    "ankh_base",
+    "esm2_3B"
+  ],
+  "n_towers": 6,
+  "n_bio_features": 27,
+  "embedding_path_vrc2": "C:/EpiPrev/data/vrc2_embeddings/vrc2/*/embeddings.npz",
+  "embedding_path_myimm": "C:/EpiPrev/data/myimm_embeddings/myimm/*/embeddings.npz",
+  "paired_epi_source": "results_preds_e2_paired_p3_scratch.npz (P3 == tower_ladder t6)",
+  "paired_test": "stratified paired bootstrap B=2000 seed=42 + paired DeLong (Sun&Xu 2014)",
+  "python_env": "C:/Users/TS/.conda/envs/EpiPrev/python.exe",
+  "VRC2": {
+    "n_train": 1445,
+    "n_test": 5781,
+    "n_pos": 1129,
+    "n_neg": 4652,
+    "hgb_auc_reproduced": 0.889768,
+    "hgb_auc_paper": 0.8898,
+    "hgb_delta_vs_paper": -3.2e-05,
+    "epicensus_p3_auc_from_paired": 0.892026,
+    "epicensus_auc_paper": 0.8917,
+    "epi_delta_vs_paper": 0.000326,
+    "margin_reproduced": 0.002258,
+    "margin_paper": 0.0019,
+    "alignment": {
+      "ids_equal_heldout_indices": true,
+      "y_bin_equal": true,
+      "y_true_equal": true,
+      "p3_equals_ladder_t6": true
+    },
+    "full_heldout_not_subset": true,
+    "paired_delong": {
+      "auc_epi": 0.8920260207901285,
+      "auc_hgb": 0.8897678798684263,
+      "margin": 0.0022581409217021786,
+      "se": 0.002615265039483226,
+      "z": 0.8634462999392158,
+      "p": 0.3878921324011791,
+      "ci95": [
+        -0.002867778555684944,
+        0.007384060399089301
+      ],
+      "n_pos": 1129,
+      "n_neg": 4652
+    },
+    "paired_bootstrap": {
+      "margin": 0.0022581409217022896,
+      "lo": -0.0027884279988149682,
+      "hi": 0.0073452197669963675,
+      "B": 2000,
+      "seed": 42,
+      "boot_se": 0.0025686690191382136
+    },
+    "n_total": 7226
+  },
+  "MyImm": {
+    "n_train": 3000,
+    "n_test": 12000,
+    "n_pos": 2412,
+    "n_neg": 9588,
+    "hgb_auc_reproduced": 0.852647,
+    "hgb_auc_paper": 0.8526,
+    "hgb_delta_vs_paper": 4.7e-05,
+    "epicensus_p3_auc_from_paired": 0.858478,
+    "epicensus_auc_paper": 0.8597,
+    "epi_delta_vs_paper": -0.001222,
+    "margin_reproduced": 0.005831,
+    "margin_paper": 0.0071,
+    "alignment": {
+      "ids_equal_heldout_indices": true,
+      "y_bin_equal": true,
+      "y_true_equal": true,
+      "p3_equals_ladder_t6": true
+    },
+    "full_heldout_not_subset": true,
+    "paired_delong": {
+      "auc_epi": 0.8584779135887798,
+      "auc_hgb": 0.8526466627369342,
+      "margin": 0.005831250851845549,
+      "se": 0.0017777170473176906,
+      "z": 3.2801906583750404,
+      "p": 0.0010373695673147575,
+      "ci95": [
+        0.002346925439102875,
+        0.009315576264588222
+      ],
+      "n_pos": 2412,
+      "n_neg": 9588
+    },
+    "paired_bootstrap": {
+      "margin": 0.00583125085184566,
+      "lo": 0.0023240197202694323,
+      "hi": 0.009386291278622885,
+      "B": 2000,
+      "seed": 42,
+      "boot_se": 0.0017733842126400135
+    },
+    "n_total": 15000
+  },
+  "elapsed_s": 532.8
+}
