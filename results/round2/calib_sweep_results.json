@@ -1,0 +1,88 @@
+{
+  "part_b_calibration_sweep": {
+    "method": "P3 protocol of _final_p3.py on CPU: HFC pretrain(250ep)->shrink_perturb(0.7/0.05)->target calibration fi->held-out; ratio = calibration fraction fi; net pretrained once/seed and reused so ratio is the only variable",
+    "ratios": [
+      0.1,
+      0.2,
+      0.3,
+      0.4
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "pretrain_epochs": 250,
+    "ft_epochs": 100,
+    "note": "CPU single-thread-safe; absolute AUROC may differ slightly from 5-seed GPU ensemble reported in paper; trend across ratios is the deliverable.",
+    "VRC2": {
+      "0.1": {
+        "ratio": 0.1,
+        "n_cal": 722,
+        "n_test": 6504,
+        "auROC_p3": 0.867421,
+        "auROC_scratch": 0.862316,
+        "delta_p3_minus_scratch": 0.005106
+      },
+      "0.2": {
+        "ratio": 0.2,
+        "n_cal": 1445,
+        "n_test": 5781,
+        "auROC_p3": 0.888546,
+        "auROC_scratch": 0.883511,
+        "delta_p3_minus_scratch": 0.005035
+      },
+      "0.3": {
+        "ratio": 0.3,
+        "n_cal": 2167,
+        "n_test": 5059,
+        "auROC_p3": 0.891252,
+        "auROC_scratch": 0.885065,
+        "delta_p3_minus_scratch": 0.006188
+      },
+      "0.4": {
+        "ratio": 0.4,
+        "n_cal": 2890,
+        "n_test": 4336,
+        "auROC_p3": 0.895868,
+        "auROC_scratch": 0.890288,
+        "delta_p3_minus_scratch": 0.00558
+      }
+    },
+    "MyImm": {
+      "0.1": {
+        "ratio": 0.1,
+        "n_cal": 1500,
+        "n_test": 13500,
+        "auROC_p3": 0.845429,
+        "auROC_scratch": 0.851328,
+        "delta_p3_minus_scratch": -0.0059
+      },
+      "0.2": {
+        "ratio": 0.2,
+        "n_cal": 3000,
+        "n_test": 12000,
+        "auROC_p3": 0.85804,
+        "auROC_scratch": 0.862923,
+        "delta_p3_minus_scratch": -0.004882
+      },
+      "0.3": {
+        "ratio": 0.3,
+        "n_cal": 4500,
+        "n_test": 10500,
+        "auROC_p3": 0.861095,
+        "auROC_scratch": 0.866315,
+        "delta_p3_minus_scratch": -0.00522
+      },
+      "0.4": {
+        "ratio": 0.4,
+        "n_cal": 6000,
+        "n_test": 9000,
+        "auROC_p3": 0.864677,
+        "auROC_scratch": 0.869526,
+        "delta_p3_minus_scratch": -0.004849
+      }
+    },
+    "elapsed_s": 1035.8
+  }
+}
