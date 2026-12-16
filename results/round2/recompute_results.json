@@ -1,0 +1,180 @@
+{
+  "part_a_hgb_margin_ci": {
+    "method": "re-train run_baselines_vrc2_myimm.py HGB-emb (6-tower emb+bio, 20% train/80% test, HistGradientBoostingClassifier(max_iter=200, random_state=42)); paired DeLong (Sun&Xu 2014) + 2000 stratified paired bootstrap on held-out",
+    "n_towers": 6,
+    "towers": [
+      "prot_t5_xl",
+      "esm2_650M",
+      "esm2_150M",
+      "esm2_35M",
+      "ankh_base",
+      "esm2_3B"
+    ],
+    "kb_bio_feats": 27,
+    "VRC2": {
+      "n_test": 5781,
+      "n_train": 1445,
+      "hgb_emb_auc_reproduced": 0.889265,
+      "hgb_emb_auc_paper": 0.8898,
+      "epicensus_p3_auc_from_paired": 0.892026,
+      "epicensus_auc_paper": 0.8917,
+      "margin_paper": 0.0019,
+      "margin_reproduced": 0.002761,
+      "sample_alignment_ybin": true,
+      "sample_alignment_ytrue": true,
+      "ids_head": [
+        "vrc2_1",
+        "vrc2_2",
+        "vrc2_3"
+      ],
+      "paired_delong": {
+        "auc1": 0.8920260207901285,
+        "auc2": 0.8892646533544246,
+        "delta": 0.0027613674357038764,
+        "z": 1.0768831472103009,
+        "D_chi2": 1.1596773127455626,
+        "p": 0.28153247297550443,
+        "se": 0.0025642219797545203,
+        "ci95_normal": [
+          -0.0022645076446149836,
+          0.0077872425160227365
+        ],
+        "n1": 1129.0,
+        "n0": 4652.0
+      },
+      "paired_bootstrap": {
+        "point": 0.0027613674357039875,
+        "lo": -0.0020407591580370865,
+        "hi": 0.007794955853916248,
+        "B": 2000,
+        "seed": 42
+      }
+    },
+    "MyImm": {
+      "n_test": 12000,
+      "n_train": 3000,
+      "hgb_emb_auc_reproduced": 0.853058,
+      "hgb_emb_auc_paper": 0.8526,
+      "epicensus_p3_auc_from_paired": 0.858478,
+      "epicensus_auc_paper": 0.8597,
+      "margin_paper": 0.0071,
+      "margin_reproduced": 0.00542,
+      "sample_alignment_ybin": true,
+      "sample_alignment_ytrue": true,
+      "ids_head": [
+        "myimm_0",
+        "myimm_2",
+        "myimm_4"
+      ],
+      "paired_delong": {
+        "auc1": 0.8584779135887798,
+        "auc2": 0.8530575377181677,
+        "delta": 0.00542037587061206,
+        "z": 3.0457689316270726,
+        "D_chi2": 9.276708384864719,
+        "p": 0.002320861206959253,
+        "se": 0.0017796411980985222,
+        "ci95_normal": [
+          0.0019322791223389565,
+          0.008908472618885162
+        ],
+        "n1": 2412.0,
+        "n0": 9588.0
+      },
+      "paired_bootstrap": {
+        "point": 0.005420375870612171,
+        "lo": 0.002106578557290034,
+        "hi": 0.008920017144149901,
+        "B": 2000,
+        "seed": 42
+      }
+    },
+    "elapsed_s": 337.5
+  },
+  "part_b_calibration_sweep": {
+    "method": "P3 protocol of _final_p3.py on CPU: HFC pretrain(250ep)->shrink_perturb(0.7/0.05)->target calibration fi->held-out; ratio = calibration fraction fi; net pretrained once/seed and reused so ratio is the only variable",
+    "ratios": [
+      0.1,
+      0.2,
+      0.3,
+      0.4
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "pretrain_epochs": 250,
+    "ft_epochs": 100,
+    "note": "CPU single-thread-safe; absolute AUROC may differ slightly from 5-seed GPU ensemble reported in paper; trend across ratios is the deliverable.",
+    "VRC2": {
+      "0.1": {
+        "ratio": 0.1,
+        "n_cal": 722,
+        "n_test": 6504,
+        "auROC_p3": 0.867421,
+        "auROC_scratch": 0.862316,
+        "delta_p3_minus_scratch": 0.005106
+      },
+      "0.2": {
+        "ratio": 0.2,
+        "n_cal": 1445,
+        "n_test": 5781,
+        "auROC_p3": 0.888546,
+        "auROC_scratch": 0.883511,
+        "delta_p3_minus_scratch": 0.005035
+      },
+      "0.3": {
+        "ratio": 0.3,
+        "n_cal": 2167,
+        "n_test": 5059,
+        "auROC_p3": 0.891252,
+        "auROC_scratch": 0.885065,
+        "delta_p3_minus_scratch": 0.006188
+      },
+      "0.4": {
+        "ratio": 0.4,
+        "n_cal": 2890,
+        "n_test": 4336,
+        "auROC_p3": 0.895868,
+        "auROC_scratch": 0.890288,
+        "delta_p3_minus_scratch": 0.00558
+      }
+    },
+    "MyImm": {
+      "0.1": {
+        "ratio": 0.1,
+        "n_cal": 1500,
+        "n_test": 13500,
+        "auROC_p3": 0.845429,
+        "auROC_scratch": 0.851328,
+        "delta_p3_minus_scratch": -0.0059
+      },
+      "0.2": {
+        "ratio": 0.2,
+        "n_cal": 3000,
+        "n_test": 12000,
+        "auROC_p3": 0.85804,
+        "auROC_scratch": 0.862923,
+        "delta_p3_minus_scratch": -0.004882
+      },
+      "0.3": {
+        "ratio": 0.3,
+        "n_cal": 4500,
+        "n_test": 10500,
+        "auROC_p3": 0.861095,
+        "auROC_scratch": 0.866315,
+        "delta_p3_minus_scratch": -0.00522
+      },
+      "0.4": {
+        "ratio": 0.4,
+        "n_cal": 6000,
+        "n_test": 9000,
+        "auROC_p3": 0.864677,
+        "auROC_scratch": 0.869526,
+        "delta_p3_minus_scratch": -0.004849
+      }
+    },
+    "elapsed_s": 1003.3
+  }
+}
