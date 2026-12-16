@@ -1,0 +1,185 @@
+{
+  "delong_p3_vs_scratch": {
+    "VRC2": {
+      "auc1": 0.8920260207901285,
+      "auc2": 0.8837963728087846,
+      "delta": 0.008229647981343846,
+      "z": 3.931109620214897,
+      "D_chi2": 15.45362284614611,
+      "p": 8.455470528821917e-05,
+      "se": 0.002093466928275067,
+      "ci95_normal": [
+        0.004126452801924715,
+        0.012332843160762977
+      ],
+      "n1": 1129,
+      "n0": 4652,
+      "bootstrap": {
+        "point": 0.008229647981343957,
+        "lo": 0.00387432055852619,
+        "hi": 0.012591786954876071,
+        "B": 2000,
+        "seed": 42
+      }
+    },
+    "MyImm": {
+      "auc1": 0.8584779135887798,
+      "auc2": 0.860127813166126,
+      "delta": -0.001649899577346181,
+      "z": -1.3172096943987153,
+      "D_chi2": 1.7350413790179569,
+      "p": 0.18776834526418165,
+      "se": 0.0012525716933015235,
+      "ci95_normal": [
+        -0.0041049400962171675,
+        0.0008051409415248049
+      ],
+      "n1": 2412,
+      "n0": 9588,
+      "bootstrap": {
+        "point": -0.001649899577346181,
+        "lo": -0.004110647006588581,
+        "hi": 0.0007604403194360674,
+        "B": 2000,
+        "seed": 42
+      }
+    }
+  },
+  "response_letter_claimed_ci": {
+    "VRC2": {
+      "point": 0.0082,
+      "lo": 0.0041,
+      "hi": 0.0125
+    },
+    "MyImm": {
+      "point": -0.0016,
+      "lo": -0.0042,
+      "hi": 0.0009
+    }
+  },
+  "calibration_ratio_sweep": {
+    "y2_csv_has_auroc": false,
+    "y2_csv_columns": [
+      "ts",
+      "name",
+      "strategy",
+      "threshold",
+      "mcc",
+      "precision",
+      "recall",
+      "prevalence",
+      "n"
+    ],
+    "transfer_ladder_ratios": [
+      "L1.VRC zero-shot",
+      "L2.VRC transductive(self-train)",
+      "L3.VRC few-shot 5%",
+      "L4.VRC few-shot 10%",
+      "L5.VRC fine-tune 20%",
+      "L6.VRC fine-tune 50%",
+      "L1.MyImm zero-shot",
+      "L2.MyImm transductive(self-train)",
+      "L3.MyImm few-shot 5%",
+      "L4.MyImm few-shot 10%",
+      "L5.MyImm fine-tune 20%",
+      "L6.MyImm fine-tune 50%"
+    ],
+    "ablation_has_ratio_key": false,
+    "numbers_has_ratio_key": false,
+    "available_10_20_30_40_sweep": null
+  },
+  "orientation": {
+    "bp3_myimm_raw": 0.3440442326678387,
+    "bp3_myimm_inverted": 0.6559557673321613,
+    "inversion_arithmetic_exact": 0.6559557673321613,
+    "bp3_myimm_raw_rho": -0.3340881045437856,
+    "bp3_myimm_raw_EF10": 0.20090732339598186,
+    "bp3_vrc_raw": 0.4268932588591095,
+    "bp3_vrc_inverted": 0.5731067411408906,
+    "bp3_vrc_raw_rho": -0.12246374467909545,
+    "bp3_vrc_raw_EF10": 0.7045892341169337,
+    "conflicts_bp3": {
+      "per_residue_mean": 0.4269,
+      "older_corrected": 0.6295,
+      "use": "per_residue_mean (Table 4); verify with orientation check E6"
+    },
+    "bp3_scores_npz_status": "TRUNCATED: local header shape=(46070,) float32 -> needs 184280 B, file holds 95328 B (only ~95143 B of array data); no labels in file; cannot recompute AUROC from scores."
+  },
+  "single_vs_six": {
+    "requested_numbers": {
+      "single": 0.8711,
+      "six": 0.8872
+    },
+    "requested_predictions_available": false,
+    "reason": "0.8711/0.8872 come from 3-seed matched ablation (revision_numbers.table4_ablations); no per-subject prediction arrays for that run in _review3_data.",
+    "ladder_proxy": {
+      "VRC2": {
+        "auc_first_tower": 0.8741785203198411,
+        "auc_all_six": 0.8920260207901285,
+        "delong_six_minus_first": {
+          "auc1": 0.8920260207901285,
+          "auc2": 0.8741785203198411,
+          "delta": 0.01784750047028738,
+          "z": 6.987963512159164,
+          "D_chi2": 48.83163404726783,
+          "p": 2.7890489633589426e-12,
+          "se": 0.0025540345823547098,
+          "ci95_normal": [
+            0.01284159268887215,
+            0.022853408251702612
+          ],
+          "n1": 1129,
+          "n0": 4652,
+          "bootstrap": {
+            "point": 0.01784750047028738,
+            "lo": 0.013091438713750672,
+            "hi": 0.022779598686851015,
+            "B": 2000,
+            "seed": 42
+          }
+        }
+      },
+      "MyImm": {
+        "auc_first_tower": 0.8319008922153245,
+        "auc_all_six": 0.8584779135887798,
+        "delong_six_minus_first": {
+          "auc1": 0.8584779135887798,
+          "auc2": 0.8319008922153245,
+          "delta": 0.0265770213734553,
+          "z": 13.15458173488411,
+          "D_chi2": 173.0430206197466,
+          "p": 1.6016736894253993e-39,
+          "se": 0.0020203623276730085,
+          "ci95_normal": [
+            0.022617111211216203,
+            0.0305369315356944
+          ],
+          "n1": 2412,
+          "n0": 9588,
+          "bootstrap": {
+            "point": 0.0265770213734553,
+            "lo": 0.02266505762973483,
+            "hi": 0.030487563572763363,
+            "B": 2000,
+            "seed": 42
+          }
+        }
+      }
+    }
+  },
+  "margin_vs_hgb": {
+    "baseline": "HGB-emb (HistGradientBoost with embeddings)",
+    "vrc2": {
+      "epicensus": 0.8917,
+      "hgb": 0.8898,
+      "margin": 0.0019000000000000128
+    },
+    "myimm": {
+      "epicensus": 0.8597,
+      "hgb": 0.8526,
+      "margin": 0.007099999999999995
+    },
+    "hgb_predictions_available": false,
+    "reason": "No HGB-emb per-subject scores on VRC2/MyImm held-out in any local npz (only p3, scratch, t1-t6, and the older final_externals ens/s0/b arrays whose AUROCs are 0.6894/0.8604, i.e. a different run). Paired DeLong/bootstrap CI for these margins cannot be computed from the supplied data."
+  }
+}
